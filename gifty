@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ვალენტინობის მესიჯი</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(to bottom, #ffe6f0, #fff);
+      overflow: hidden;
+      text-align: center;
+      padding: 40px 15px;
+    }
+
+    h1 {
+      font-size: 42px;
+      color: #ff2e88;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 18px;
+      color: #444;
+      max-width: 500px;
+      margin: auto;
+    }
+
+    .card {
+      margin-top: 40px;
+      background: white;
+      padding: 25px;
+      border-radius: 25px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.15);
+      display: inline-block;
+      max-width: 500px;
+      width: 90%;
+      position: relative;
+      z-index: 2;
+    }
+
+    input {
+      width: 90%;
+      padding: 14px;
+      margin: 10px 0;
+      border-radius: 15px;
+      border: 1px solid #ddd;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 14px 25px;
+      border: none;
+      border-radius: 18px;
+      background: #ff2e88;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: #e6006f;
+    }
+
+    #result {
+      display: none;
+      margin-top: 25px;
+    }
+
+    /* Floating hearts animation */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.6);
+        opacity: 0;
+      }
+    }
+
+    /* პატარა ინტერაქცია */
+    .yesBtn {
+      margin-top: 15px;
+      background: #ff4da6;
+    }
+
+    .hiddenMessage {
+      display: none;
+      margin-top: 15px;
+      font-size: 20px;
+      color: #ff2e88;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- მოძრავი გულები -->
+  <script>
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+      heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 7000);
+    }
+
+    setInterval(createHeart, 350);
+  </script>
+
+  <h1>ვალენტინობის სიურპრიზი</h1>
+  <p>
+    ეს პატარა მესიჯი შექმნილია სპეციალურად შენთვის 💗  
+    შეავსე ტექსტი და გაუგზავნე ადამიანს, ვინც გიყვარს.
+  </p>
+
+  <div class="card">
+
+    <!-- მომხმარებელი ავსებს -->
+    <input id="name" placeholder="ვის უგზავნი?" />
+    <input id="message" placeholder="შენი ტექსტი..." />
+
+    <button onclick="generate()">გაგზავნა</button>
+
+    <!-- შედეგი -->
+    <div id="result">
+      <h1 id="finalText"></h1>
+      <p id="finalMsg"></p>
+
+      <button class="yesBtn" onclick="showLove()">
+        პასუხი
+      </button>
+
+      <div class="hiddenMessage" id="loveMsg">
+        შენ ჩემი ვალენტინი ხარ 💗
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function generate() {
+      let name = document.getElementById("name").value;
+      let message = document.getElementById("message").value;
+
+      if(name.trim() === "" || message.trim() === "") {
+        alert("შეავსე ორივე ველი 😊");
+        return;
+      }
+
+      document.getElementById("finalText").innerText =
+        name + ", იქნები ჩემი ვალენტინი?";
+
+      document.getElementById("finalMsg").innerText = message;
+
+      document.getElementById("result").style.display = "block";
+    }
+
+    function showLove() {
+      document.getElementById("loveMsg").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
